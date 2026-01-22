@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Viral Chance Checker</title>
+</head>
+<body>
+  <h2>Viral Chance Checker</h2>
+  <textarea id="post" rows="8" cols="50" placeholder="Paste your post here..."></textarea><br><br>
+  <button onclick="checkViral()">Check Viral Chance</button>
+
+  <p id="score"></p>
+  <p id="reasons"></p>
+  <p id="tips"></p>
+
+<script>
+function checkViral() {
+  let text = document.getElementById("post").value.toLowerCase();
+  let score = 0;
+  let reasons = [];
+  let tips = [];
+
+  if (text.length > 100) {
+    score += 10;
+    reasons.push("Good length for engagement");
+  } else {
+    tips.push("Post is too short. Add more context.");
+  }
+
+  if (text.includes("?")) {
+    score += 10;
+    reasons.push("Contains a question (boosts replies)");
+  } else {
+    tips.push("Add a question to invite conversation.");
+  }
+
+  if (text.includes("!")) {
+    score += 10;
+    reasons.push("Has emotional trigger (!)");
+  } else {
+    tips.push("Use emotional triggers like '!' for impact.");
+  }
+
+  if (text.match(/🔥|🚀|👀|💯/)) {
+    score += 10;
+    reasons.push("Uses engaging emojis");
+  } else {
+    tips.push("Add 1–2 relevant emojis for visibility.");
+  }
+
+  if (text.split("\n").length > 3) {
+    score += 10;
+    reasons.push("Good line spacing (easy to read)");
+  } else {
+    tips.push("Break into smaller lines for readability.");
+  }
+
+  if (text.includes("what do you think") || text.includes("your thoughts")) {
+    score += 10;
+    reasons.push("Strong CTA present");
+  } else {
+    tips.push("Add a CTA like 'What do you think?'");
+  }
+
+  let result = "Low";
+  if (score >= 40) result = "Medium";
+  if (score >= 60) result = "High";
+
+  document.getElementById("score").innerText =
+    "Viral Chance: " + result + " (" + score + "/60)";
+
+  document.getElementById("reasons").innerText =
+    "Why: " + (reasons.length ? reasons.join(", ") : "Needs improvement");
+
+  document.getElementById("tips").innerText =
+    "Tips: " + (tips.length ? tips.join(" ") : "Looks great! Just post it 🚀");
+}
+</script>
+</body>
+</html>
